@@ -8,7 +8,7 @@ const products=[
  {id:1,name:"NOVA Gaming Headphones",category:"Audio",price:1290,tag:"BESTSELLER",model:"headphones",desc:"Over-ear gaming headset with leather cushions, blue ring accents and a steel-look headband.",spec:"Bluetooth 5.3 · 40h battery · Mic boom · USB-C",color:"Black / Electric blue"},
  {id:2,name:"Pulse Wireless Earbuds",category:"Audio",price:590,tag:"POPULAR",model:"earbuds",desc:"True wireless earbuds with a glossy pocket case and an open lid for quick pairing.",spec:"Bluetooth 5.3 · 24h with case · Touch control",color:"Pearl white"},
  {id:3,name:"Prism RGB Mechanical Keyboard",category:"Gaming",price:890,tag:"RGB",model:"keyboard",desc:"Compact mechanical keyboard with a glowing edge strip and a tidy desk footprint.",spec:"87 keys · RGB lighting · USB-C",color:"Black / RGB"},
- {id:4,name:"Viper Gaming Mouse",category:"Gaming",price:390,tag:"NEW",model:"mouse",desc:"Low-profile ergonomic mouse with a lit scroll wheel and a sculpted side grip.",spec:"26K DPI sensor · 6 buttons · Wireless",color:"Black / Red"},
+ {id:4,name:"Viper Gaming Mouse",category:"Gaming",price:390,tag:"NEW",model:"mouse",desc:"Low-profile ergonomic mouse with a lit scroll wheel and a sculpted side grip.",spec:"26K DPI sensor · 6 buttons · Wireless",color:"Black / Electric blue"},
  {id:5,name:"Nova Wireless Controller",category:"Gaming",price:690,tag:"NEW",model:"controller",desc:"Ergonomic controller with a light bar, responsive sticks and comfortable grips.",spec:"Wireless · Dual vibration · USB-C",color:"Arctic white"},
  {id:6,name:"Pulse Smartwatch",category:"Tech",price:990,tag:"POPULAR",model:"watch",desc:"Square smartwatch with a glowing dial, metal case and silicone strap.",spec:"AMOLED · 7-day battery · GPS",color:"Graphite / Navy"},
  {id:7,name:"Orbit Smartphone",category:"Tech",price:4290,tag:"PRO",model:"phone",desc:"Slim smartphone with an edge-to-edge display and a precision camera bump.",spec:"6.7-inch OLED · 256GB · 5G",color:"Midnight"},
@@ -22,7 +22,7 @@ const products=[
  {id:15,name:"Canvas Pro Tablet",category:"Tech",price:3290,tag:"PRO PICK",model:"tablet",desc:"Slim tablet with a bright screen and a tilt-back stand.",spec:"11-inch display · 128GB · USB-C",color:"Space grey"},
  {id:16,name:"Nova VR Headset",category:"Gaming",price:3490,tag:"NEW",model:"vr",desc:"Immersive VR headset with twin lenses, a soft face cushion and adjustable straps.",spec:"2K per eye · 120Hz · Inside-out tracking",color:"Black / Blue"},
  {id:17,name:"Apex 27 Gaming Monitor",category:"Gaming",price:2490,tag:"GAMING",model:"monitor",desc:"Flat gaming monitor with a slim bezel and a stable stand.",spec:"27in QHD · 165Hz · 1ms",color:"Black"},
- {id:18,name:"Throne Gaming Chair",category:"Gaming",price:2990,tag:"PRO",model:"chair",desc:"Racing-style gaming chair with a high back, cushioned headrest and red accent stripe.",spec:"Leather · Reclining · 4D armrests",color:"Black / Red"}
+ {id:18,name:"Throne Gaming Chair",category:"Gaming",price:2990,tag:"PRO",model:"chair",desc:"Racing-style gaming chair with a high back, cushioned headrest and electric blue accent stripe.",spec:"Leather · Reclining · 4D armrests",color:"Black / Electric blue"}
 ];
 const gamingCatalog=products;
 let visibleLimit=24;
@@ -216,10 +216,10 @@ grid.addEventListener('pointerout', e => {
     button.addEventListener('click', () => {
       document.body.dataset.accent = button.dataset.accent;
       document.querySelectorAll('[data-accent]').forEach(b=>b.classList.toggle('active',b===button));
-      localStorage.setItem('nova-accent',button.dataset.accent);
+      localStorage.setItem('nova-accent-v2',button.dataset.accent);
     });
   });
-  const savedAccent=localStorage.getItem('nova-accent');
+  const savedAccent=localStorage.getItem('nova-accent-v2');
   if(savedAccent){document.body.dataset.accent=savedAccent;document.querySelectorAll('[data-accent]').forEach(b=>b.classList.toggle('active',b.dataset.accent===savedAccent));}
 
   const languages = ['EN','FR','AR'];

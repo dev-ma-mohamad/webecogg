@@ -78,10 +78,10 @@ const BUILDERS = {
     for (const s of [-1, 1]) {
       put(g, cyl(0.2, 0.14, 56, dark), s * 0.62, -0.05, 0, 0, 0, Math.PI / 2);
       put(g, tor(0.16, 0.05, leather), s * 0.5, -0.05, 0, 0, Math.PI / 2, 0);
-      put(g, tor(0.19, 0.008, G(0x4d9fff, 3)), s * 0.7, -0.05, 0, 0, Math.PI / 2, 0);
+      put(g, tor(0.19, 0.008, G(0x0066ff, 3)), s * 0.7, -0.05, 0, 0, Math.PI / 2, 0);
       put(g, box(0.06, 0.3, 0.06, dark), s * 0.62, 0.1, 0);
     }
-    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4, 12), G(0x4d9fff, 2)), 0.7, -0.4, 0.05, 0, 0, Math.PI / 2 + 0.3);
+    put(g, new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4, 12), G(0x0066ff, 2)), 0.7, -0.4, 0.05, 0, 0, Math.PI / 2 + 0.3);
   },
   earbuds(g) {
     const white = M(0xf3f5f9, { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08 });
@@ -97,19 +97,19 @@ const BUILDERS = {
       const bud = new THREE.Mesh(new THREE.SphereGeometry(0.17, 32, 24), white);
       bud.scale.set(1, 1.2, 0.9);
       put(g, bud, s, 0.22, 0.05);
-      put(g, new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), M(0x222a38)), s, 0.12, 0.12);
+      put(g, new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), M(0x1f1f1f)), s, 0.12, 0.12);
     }
-    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 10), G(0x4d9fff, 3)), 0, -0.5, 0.31);
+    put(g, new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 10), G(0x0066ff, 3)), 0, -0.5, 0.31);
   },
   keyboard(g) {
     const body = M(0x12151d, { roughness: 0.5, metalness: 0.2 });
     put(g, flat(2.5, 0.95, 0.12, 0.05, body), 0, 0, 0);
-    const keyMats = [M(0x242b3b, { roughness: 0.45 }), M(0x2c3550, { roughness: 0.45 })];
+    const keyMats = [M(0x202020, { roughness: 0.45 }), M(0x262626, { roughness: 0.45 })];
     for (let r = 0; r < 5; r++) for (let c = 0; c < 14; c++) {
       put(g, box(0.14, 0.07, 0.13, keyMats[(r + c) % 2]), -1.08 + c * 0.165, 0.1, -0.33 + r * 0.165);
     }
-    put(g, box(2.4, 0.02, 0.04, G(0x4d9fff, 3)), 0, 0.02, 0.5);
-    put(g, box(2.4, 0.02, 0.03, G(0xff4d5d, 2)), 0, 0.02, -0.5);
+    put(g, box(2.4, 0.02, 0.04, G(0x0066ff, 3)), 0, 0.02, 0.5);
+    put(g, box(2.4, 0.02, 0.03, G(0x0066ff, 2)), 0, 0.02, -0.5);
   },
   mouse(g) {
     const body = M(0x15181f, { roughness: 0.35, clearcoat: 0.6 });
@@ -117,8 +117,8 @@ const BUILDERS = {
     s.scale.set(0.42, 0.24, 0.6);
     put(g, s, 0, 0, 0);
     put(g, box(0.01, 0.01, 0.34, M(0x000000)), 0, 0.2, -0.2);
-    put(g, cyl(0.04, 0.1, 20, G(0xff2d4d, 2.5)), 0, 0.22, 0.02, 0, 0, Math.PI / 2);
-    put(g, box(0.02, 0.02, 0.3, G(0x4d9fff, 2)), 0.36, -0.02, 0);
+    put(g, cyl(0.04, 0.1, 20, G(0x0066ff, 2.5)), 0, 0.22, 0.02, 0, 0, Math.PI / 2);
+    put(g, box(0.02, 0.02, 0.3, G(0x0066ff, 2)), 0.36, -0.02, 0);
   },
   controller(g) {
     const white = M(0xf2f4f8, { roughness: 0.3, clearcoat: 0.8 });
@@ -129,18 +129,18 @@ const BUILDERS = {
     put(g, slab(0.9, 0.35, 0.3, 0.14, black), 0, 0.12, 0.005);
     put(g, box(0.36, 0.1, 0.06, black), -0.55, 0.2, 0.16);
     put(g, box(0.1, 0.36, 0.06, black), -0.55, 0.2, 0.16);
-    const faceCols = [0x4d9fff, 0xff4d5d, 0x22c55e, 0xff7ac6];
+    const faceCols = [0x0066ff, 0x0066ff, 0x0066ff, 0xffffff];
     [[0.55, 0.28], [0.67, 0.12], [0.43, 0.12], [0.55, -0.04]].forEach(([x, y], i) =>
       put(g, cyl(0.065, 0.05, 24, G(faceCols[i], 1.2)), x, y, 0.16, Math.PI / 2, 0, 0));
     put(g, cyl(0.11, 0.08, 32, black), -0.22, -0.1, 0.16, Math.PI / 2, 0, 0);
     put(g, cyl(0.11, 0.08, 32, black), 0.25, -0.1, 0.16, Math.PI / 2, 0, 0);
-    put(g, box(0.7, 0.04, 0.02, G(0x4d9fff, 3)), 0, 0.38, 0.16);
+    put(g, box(0.7, 0.04, 0.02, G(0x0066ff, 3)), 0, 0.38, 0.16);
   },
   watch(g) {
     const metal = METAL(0x9aa3b5);
-    const strapM = M(0x1b2238, { roughness: 0.6 });
+    const strapM = M(0x1a1a1a, { roughness: 0.6 });
     put(g, slab(0.62, 0.74, 0.2, 0.2, metal), 0, 0, 0);
-    put(g, screen(0.52, 0.62, '#060a16', '#1a3cff'), 0, 0, 0.118);
+    put(g, screen(0.52, 0.62, '#060a16', '#0066ff'), 0, 0, 0.118);
     put(g, cyl(0.06, 0.09, 24, metal), 0.34, 0.1, 0, 0, 0, Math.PI / 2);
     put(g, slab(0.46, 1.25, 0.05, 0.12, strapM), 0, 0.95, -0.05);
     put(g, slab(0.46, 1.25, 0.05, 0.12, strapM), 0, -0.95, -0.05);
@@ -148,9 +148,9 @@ const BUILDERS = {
   phone(g) {
     const body = METAL(0x2a2f3a);
     put(g, slab(0.8, 1.6, 0.1, 0.12, body), 0, 0, 0);
-    put(g, screen(0.72, 1.5, '#0a0f1f', '#1f4bff'), 0, 0, 0.07);
+    put(g, screen(0.72, 1.5, '#0a0f1f', '#0066ff'), 0, 0, 0.07);
     put(g, slab(0.36, 0.36, 0.04, 0.08, M(0x0d0f14, { roughness: 0.2, clearcoat: 1 })), -0.2, 0.5, -0.06);
-    put(g, cyl(0.06, 0.02, 20, GLASS(0x5d8cff)), -0.2, 0.58, -0.08, Math.PI / 2, 0, 0);
+    put(g, cyl(0.06, 0.02, 20, GLASS(0x0066ff)), -0.2, 0.58, -0.08, Math.PI / 2, 0, 0);
   },
   camera(g) {
     const body = M(0x15181f, { roughness: 0.35, clearcoat: 0.5 });
@@ -159,16 +159,16 @@ const BUILDERS = {
     put(g, slab(0.7, 0.32, 0.4, 0.1, body), -0.1, 0.66, 0);
     put(g, cyl(0.5, 0.7, 64, dark), 0, 0, 0.5, Math.PI / 2, 0, 0);
     put(g, tor(0.5, 0.03, METAL(0x8a93a5)), 0, 0, 0.86);
-    put(g, cyl(0.36, 0.02, 48, GLASS(0x3aa0ff)), 0, 0, 0.87, Math.PI / 2, 0, 0);
+    put(g, cyl(0.36, 0.02, 48, GLASS(0x0066ff)), 0, 0, 0.87, Math.PI / 2, 0, 0);
     put(g, cyl(0.2, 0.1, 40, METAL(0x9aa3b5)), 0.5, 0.6, 0);
     put(g, cyl(0.1, 0.06, 32, dark), -0.6, 0.58, 0.05);
-    put(g, slab(0.35, 1.0, 0.7, 0.1, M(0x1d2330, { roughness: 0.9 })), -0.9, 0, 0.05);
+    put(g, slab(0.35, 1.0, 0.7, 0.1, M(0x1a1a1a, { roughness: 0.9 })), -0.9, 0, 0.05);
   },
   speaker(g) {
     const fabric = M(0x171b26, { roughness: 0.95 });
     put(g, cyl(0.5, 1.9, 64, fabric), 0, 0, 0, 0, 0, Math.PI / 2);
     for (const s of [-1, 1]) {
-      put(g, tor(0.44, 0.035, G(s > 0 ? 0x3aa0ff : 0x7a4dff, 2.5)), s * 0.96, 0, 0, 0, Math.PI / 2, 0);
+      put(g, tor(0.44, 0.035, G(s > 0 ? 0x0066ff : 0x0066ff, 2.5)), s * 0.96, 0, 0, 0, Math.PI / 2, 0);
       put(g, new THREE.Mesh(new THREE.CircleGeometry(0.44, 48), M(0x0c0f16, { roughness: 0.8 })), s * 0.955, 0, 0, 0, s * Math.PI / 2, 0);
     }
     put(g, box(0.9, 0.02, 0.22, M(0x0b0d12)), 0, 0.51, 0);
@@ -185,11 +185,11 @@ const BUILDERS = {
     pivot.position.set(0, 0.05, -0.72);
     pivot.rotation.x = -0.2;
     put(pivot, slab(2.2, 1.45, 0.05, 0.04, alu), 0, 0.725, 0);
-    put(pivot, screen(2.1, 1.35, '#0b1020', '#2b59ff'), 0, 0.725, 0.03);
+    put(pivot, screen(2.1, 1.35, '#0b1020', '#0066ff'), 0, 0.725, 0.03);
     g.add(pivot);
   },
   sneakers(g) {
-    const upperM = M(0x1b2336, { roughness: 0.9 });
+    const upperM = M(0x1a1a1a, { roughness: 0.9 });
     const soleM = M(0xf2f5fa, { roughness: 0.4 });
     const soleShape = new THREE.Shape();
     soleShape.moveTo(-1.02, 0); soleShape.lineTo(1.12, 0.02);
@@ -206,14 +206,14 @@ const BUILDERS = {
     put(g, new THREE.Mesh(upG, upperM), 0, 0.2, 0);
     for (let i = 0; i < 4; i++) put(g, box(0.5, 0.03, 0.05, M(0xf2f5fa)), -0.2 + i * 0.13, 0.5 + i * 0.02, 0, 0, 0, -0.5);
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++)
-      put(g, box(0.5, 0.06, 0.02, G(0x2a5cff, 0.6)), 0.1 + i * 0.22, 0.4 - i * 0.07, s * 0.33, 0, 0, -0.35);
+      put(g, box(0.5, 0.06, 0.02, G(0x0066ff, 0.6)), 0.1 + i * 0.22, 0.4 - i * 0.07, s * 0.33, 0, 0, -0.35);
   },
   backpack(g) {
-    const fabric = M(0x1a2236, { roughness: 0.85 });
+    const fabric = M(0x1a1a1a, { roughness: 0.85 });
     const rub = M(0x0f1320, { roughness: 0.6 });
     put(g, slab(1.2, 1.7, 0.5, 0.22, fabric), 0, 0, 0);
     put(g, slab(0.95, 0.72, 0.14, 0.14, rub), 0, -0.25, 0.31);
-    put(g, box(0.03, 0.6, 0.02, G(0x4d9fff, 2.5)), 0, 0.1, 0.27);
+    put(g, box(0.03, 0.6, 0.02, G(0x0066ff, 2.5)), 0, 0.1, 0.27);
     put(g, tor(0.16, 0.03, rub, Math.PI), 0, 0.85, 0.12);
     for (const s of [-1, 1]) {
       put(g, slab(0.22, 1.1, 0.1, 0.08, rub), s * 0.36, -0.2, -0.3);
@@ -221,7 +221,7 @@ const BUILDERS = {
     }
   },
   perfume(g) {
-    put(g, slab(0.95, 1.15, 0.55, 0.12, GLASS(0x2a63ff)), 0, 0, 0);
+    put(g, slab(0.95, 1.15, 0.55, 0.12, GLASS(0x0066ff)), 0, 0, 0);
     put(g, cyl(0.22, 0.1, 40, METAL(0xdfe4ee)), 0, 0.62, 0);
     put(g, cyl(0.31, 0.05, 48, METAL(0x7d8699)), 0, 0.7, 0);
     put(g, cyl(0.3, 0.42, 48, METAL(0xc0c8d8)), 0, 0.91, 0);
@@ -234,25 +234,25 @@ const BUILDERS = {
     bar(g, [0.2, 0.6, 0], [1.1, 1.25, 0], 0.05, arm);
     put(g, new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 16), arm), 0.2, 0.6, 0);
     put(g, new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 16), arm), 0, -0.63, 0);
-    put(g, tor(0.36, 0.05, G(0xfff1d6, 3)), 1.1, 1.25, 0, Math.PI / 2, 0, 0);
-    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.36, 48), G(0xfff1d6, 0.8)), 1.1, 1.25, 0, -Math.PI / 2, 0, 0);
+    put(g, tor(0.36, 0.05, G(0xffffff, 3)), 1.1, 1.25, 0, Math.PI / 2, 0, 0);
+    put(g, new THREE.Mesh(new THREE.CircleGeometry(0.36, 48), G(0xffffff, 0.8)), 1.1, 1.25, 0, -Math.PI / 2, 0, 0);
   },
   tablet(g) {
     const alu = METAL(0x8e97a8);
     const grp = new THREE.Group();
     put(grp, slab(1.6, 1.1, 0.07, 0.1, alu), 0, 0, 0);
-    put(grp, screen(1.46, 0.96, '#0a1030', '#7a1cff'), 0, 0, 0.05);
+    put(grp, screen(1.46, 0.96, '#0a1030', '#0066ff'), 0, 0, 0.05);
     grp.rotation.x = -0.25;
     g.add(grp);
   },
   vr(g) {
     const dark = M(0x15181f, { roughness: 0.6 });
-    const face = M(0x2a3142, { roughness: 0.9 });
+    const face = M(0x262626, { roughness: 0.9 });
     put(g, slab(1.7, 0.95, 0.6, 0.28, dark), 0, 0, 0);
     put(g, slab(1.5, 0.8, 0.02, 0.2, M(0x0c0f16, { roughness: 0.1, clearcoat: 1 })), 0, 0, 0.31);
     for (const s of [-1, 1]) {
-      put(g, cyl(0.24, 0.05, 48, G(0x3aa0ff, 0.7)), s * 0.36, 0, 0.33, Math.PI / 2, 0, 0);
-      put(g, tor(0.26, 0.02, G(0x4d9fff, 2)), s * 0.36, 0, 0.345);
+      put(g, cyl(0.24, 0.05, 48, G(0x0066ff, 0.7)), s * 0.36, 0, 0.33, Math.PI / 2, 0, 0);
+      put(g, tor(0.26, 0.02, G(0x0066ff, 2)), s * 0.36, 0, 0.345);
     }
     const cushion = tor(0.85, 0.12, face);
     cushion.scale.set(1, 0.9, 0.5);
@@ -262,7 +262,7 @@ const BUILDERS = {
   monitor(g) {
     const bezel = M(0x0d0f15, { roughness: 0.4 });
     put(g, slab(2.4, 1.4, 0.1, 0.06, bezel), 0, 0.4, 0);
-    put(g, screen(2.28, 1.28, '#06101e', '#1c5cff'), 0, 0.4, 0.066);
+    put(g, screen(2.28, 1.28, '#06101e', '#0066ff'), 0, 0.4, 0.066);
     put(g, box(0.14, 0.7, 0.08, METAL(0x3a4150)), 0, -0.45, -0.05);
     put(g, flat(1.0, 0.5, 0.05, 0.2, METAL(0x3a4150)), 0, -0.87, 0);
   },
@@ -276,7 +276,7 @@ const BUILDERS = {
     const head = slab(0.6, 0.35, 0.22, 0.15, leather);
     head.position.set(0, 1.5, -0.6); head.rotation.x = -0.2;
     g.add(head);
-    put(g, box(0.04, 1.3, 0.02, G(0xff2d4d, 1.6)), 0, 0.7, -0.33);
+    put(g, box(0.04, 1.3, 0.02, G(0x0066ff, 1.6)), 0, 0.7, -0.33);
     for (const s of [-1, 1]) {
       put(g, box(0.12, 0.08, 0.5, leather), s * 0.62, 0.05, 0);
       put(g, cyl(0.04, 0.5, 16, metal), s * 0.62, -0.3, 0);
@@ -314,16 +314,16 @@ export function makeEnv(renderer) {
 }
 
 export function addStudioLights(scene) {
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x222633, 0.5));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1f1f1f, 0.5));
   const key = new THREE.DirectionalLight(0xffffff, 1.6);
   key.position.set(3, 5, 4);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
   key.shadow.bias = -0.0005;
   scene.add(key);
-  const rimB = new THREE.PointLight(0x3a8cff, 18, 12); rimB.position.set(-3, 1.5, -2); scene.add(rimB);
-  const rimR = new THREE.PointLight(0xff3d5a, 10, 12); rimR.position.set(3, -1, -2.5); scene.add(rimR);
-  const rimP = new THREE.PointLight(0xa35cff, 6, 10); rimP.position.set(0, 3, -3); scene.add(rimP);
+  const rimB = new THREE.PointLight(0x0066ff, 18, 12); rimB.position.set(-3, 1.5, -2); scene.add(rimB);
+  const rimR = new THREE.PointLight(0xffffff, 10, 12); rimR.position.set(3, -1, -2.5); scene.add(rimR);
+  const rimP = new THREE.PointLight(0x0066ff, 6, 10); rimP.position.set(0, 3, -3); scene.add(rimP);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.35 }));
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -1.32;
